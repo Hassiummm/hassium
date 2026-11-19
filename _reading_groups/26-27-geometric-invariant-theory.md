@@ -29,7 +29,7 @@ term: "26-27"
 
 <section class="block" id="prerequisites">
 <h2>Participants</h2>
-<p>Current participants: Zeyu(Derek) Zeng, Shuai(Andy) Hao</p>
+<p>Current participants: Derek Zeng, Andy Hao</p>
 </section>
 
 <section class="block" id="formats">

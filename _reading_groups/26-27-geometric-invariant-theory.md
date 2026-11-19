@@ -1,8 +1,8 @@
 ---
 layout: reading-group
-title: "Winter 26 Noncommutative Geometry"
-date: 2026-11-04
-term: "Winter 2026"
+title: "26-27 Geometric Invariant Theory"
+date: 2026-11-19
+term: "26-27"
 ---
 
 <section class="block" id="introduction">

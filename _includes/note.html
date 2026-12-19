@@ -1,0 +1,46 @@
+{% assign filename = include.item.file | default: '' | strip %}
+{% assign description = include.item.description | default: '' | strip %}
+{% assign href = '' %}
+{% assign label = '' %}
+{% assign prefix = '' %}
+{% if include.featured %}
+    {% assign prefix = include.section | append: '/' %}
+{% endif %}
+{% if filename != '' %}
+    {% assign scheme = filename | slice: 0, 8 %}
+    {% assign path = '/math/' | append: include.section | append: '/files/' | append: filename %}
+    {% if scheme == 'https://' %}
+        {% assign href = filename %}
+        {% assign label = 'Link' %}
+    {% elsif note_paths contains path %}
+        {% unless filename contains '/' %}
+            {% assign encoded = filename | url_encode | replace: '+', '%20' %}
+            {% assign href = prefix | append: 'files/' | append: encoded %}
+            {% assign label = filename | split: '.' | last | upcase %}
+        {% endunless %}
+    {% endif %}
+{% endif %}
+
+<div class="entry-row note-row">
+    <div class="note-text">
+        {% if href != '' %}
+        <a class="entry-title note-link" href="{{ href | escape }}" target="_blank" rel="noopener noreferrer">
+            {{ include.item.title | escape }}
+            <span class="note-format">{{ label | escape }} <span aria-hidden="true">↗</span></span>
+            <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        {% elsif include.featured %}
+        <a class="entry-title note-link" href="{{ prefix }}">{{ include.item.title | escape }}</a>
+        {% else %}
+        <span class="entry-title">{{ include.item.title | escape }}</span>
+        {% endif %}
+        {% if description != '' %}
+        <p class="note-description">{{ description | escape }}</p>
+        {% endif %}
+    </div>
+    {% if include.section == 'reading-notes' %}
+    <span class="entry-meta">{{ include.item.date | date: "%b %Y" }}</span>
+    {% elsif include.item.number %}
+    <span class="entry-meta">No. {{ include.item.number | escape }}</span>
+    {% endif %}
+</div>

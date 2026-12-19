@@ -652,8 +652,50 @@ a.entry-row:hover .entry-title {
     color: var(--accent);
 }
 
-.entry-row--static {
-    color: var(--ink);
+.note-row + .note-row {
+    margin-top: 0;
+    border-top: 0;
+}
+
+.note-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.note-link {
+    color: var(--accent-strong);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.note-link:hover,
+.note-link:focus-visible {
+    text-decoration-color: currentColor;
+}
+
+.note-format {
+    display: inline-block;
+    margin-left: 0.35rem;
+    color: var(--accent);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.note-description {
+    margin: 0.35rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    line-height: 1.55;
+}
+
+/* Keep a wide equation scrollable inside its own column on small screens. */
+main mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    padding-block: 0.2em;
 }
 
 .note-empty {

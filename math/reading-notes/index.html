@@ -1,5 +1,6 @@
 ---
 ---
+{% assign note_paths = site.static_files | map: 'path' %}
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -23,6 +24,8 @@
     </script>
     <link rel="preload" href="../../assets/fonts/pagella-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/site.css">
+    <script defer src="../../assets/js/mathjax-config.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -61,10 +64,7 @@
             <!-- preview:reading-notes-list -->
             {% assign reading_notes = site.reading_notes | sort: 'date' | reverse %}
             {% for note in reading_notes %}
-            <div class="entry-row entry-row--static">
-                <span class="entry-title">{{ note.title }}</span>
-                <span class="entry-meta">{{ note.date | date: "%b %Y" }}</span>
-            </div>
+                {% include note.html item=note section="reading-notes" %}
             {% endfor %}
             <!-- /preview:reading-notes-list -->
         </div>

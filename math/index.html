@@ -1,7 +1,7 @@
 ---
 ---
+{% assign note_paths = site.static_files | map: 'path' %}
 {% assign latest_reading_note = site.reading_notes | sort: 'date' | last %}
-{% assign latest_note = site.notes | sort: 'date' | last %}
 {% assign latest_group = site.reading_groups | sort: 'date' | last %}
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -26,6 +26,8 @@
     </script>
     <link rel="preload" href="../assets/fonts/pagella-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/site.css">
+    <script defer src="../assets/js/mathjax-config.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -69,10 +71,7 @@
                 </div>
                 <!-- preview:latest-reading-notes -->
                 {% if latest_reading_note %}
-                <a class="entry-row" href="reading-notes/">
-                    <span class="entry-title">{{ latest_reading_note.title }}</span>
-                    <span class="entry-meta">{{ latest_reading_note.date | date: "%b %Y" }}</span>
-                </a>
+                {% include note.html item=latest_reading_note section="reading-notes" featured="yes" %}
                 {% endif %}
                 <!-- /preview:latest-reading-notes -->
             </section>
@@ -84,12 +83,11 @@
                 </div>
                 <p>I enjoy writing notes for various kinds of math. The numbering has nothing to do with the difficulty.</p>
                 <!-- preview:latest-notes -->
-                {% if latest_note %}
-                <a class="entry-row" href="notes/">
-                    <span class="entry-title">{{ latest_note.title }}</span>
-                    <span class="entry-meta">No. {{ latest_note.number }}</span>
-                </a>
-                {% endif %}
+                {% assign days = site.notes | group_by_exp: "item", "item.date | date: '%Y-%m-%d'" | sort: 'name' | reverse %}
+                {% for day in days limit:1 %}
+                    {% assign latest_note = day.items | sort: 'number' | last %}
+                    {% include note.html item=latest_note section="notes" featured="yes" %}
+                {% endfor %}
                 <!-- /preview:latest-notes -->
             </section>
 
